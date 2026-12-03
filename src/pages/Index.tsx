@@ -3,7 +3,6 @@ import HeroSection from "@/components/HeroSection";
 import StorySection from "@/components/StorySection";
 import AthleteSection from "@/components/AthleteSection";
 import WatchSection from "@/components/WatchSection";
-import ViewsSection from "@/components/ViewsSection";
 import ResultsSection from "@/components/ResultsSection";
 import SocialSection from "@/components/SocialSection";
 import ShopSection from "@/components/ShopSection";
@@ -124,7 +123,6 @@ const Index = () => {
       />
 
       <WatchSection />
-      <ViewsSection />
       <ResultsSection />
       <SocialSection />
       <ShopSection />
