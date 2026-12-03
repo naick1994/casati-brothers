@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T11:14:40.524Z",
+  "updatedAt": "2026-12-03T11:30:35.939Z",
   "youtube": {
     "lorenzo": {
       "views": 44930212,
@@ -8,13 +8,29 @@
     },
     "leonardo": {
       "views": 257139234,
-      "subscribers": 128000,
+      "subscribers": 129000,
       "videos": 431
     }
   },
+  "tiktok": {
+    "lorenzo": null,
+    "leonardo": {
+      "followers": 220600,
+      "likes": 25800000,
+      "videos": 505
+    }
+  },
+  "instagram": {
+    "lorenzo": null,
+    "leonardo": null
+  },
   "totals": {
     "youtubeViews": 302069446,
-    "youtubeSubscribers": 155500,
-    "videos": 2119
+    "youtubeSubscribers": 156500,
+    "videos": 2119,
+    "tiktokFollowers": 220600,
+    "tiktokLikes": 25800000,
+    "instagramFollowers": 0,
+    "followers": 377100
   }
 }

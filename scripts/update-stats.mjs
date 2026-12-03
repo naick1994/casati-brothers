@@ -34,6 +34,24 @@ async function channelStats(id) {
   return { views, subscribers, videos };
 }
 
+const tiktokHandles = { lorenzo: "lorenzo__casati", leonardo: "leonardo_casati" };
+
+async function tiktokStats(handle) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(`https://www.tiktok.com/@${handle}`, {
+      headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+    });
+    const html = await res.text();
+    const raw = html.match(/<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const stats = raw && JSON.parse(raw)?.__DEFAULT_SCOPE__?.["webapp.user-detail"]?.userInfo?.stats;
+    if (stats?.followerCount) {
+      return { followers: stats.followerCount, likes: stats.heartCount ?? stats.heart, videos: stats.videoCount };
+    }
+    await new Promise((r) => setTimeout(r, 4000 * (attempt + 1)));
+  }
+  throw new Error("blocked or not found");
+}
+
 let previous = {};
 try {
   previous = JSON.parse(await readFile(OUT, "utf8"));
@@ -52,20 +70,42 @@ for (const [name, id] of Object.entries(channels)) {
   }
 }
 
+const tiktok = {};
+for (const [name, handle] of Object.entries(tiktokHandles)) {
+  try {
+    tiktok[name] = await tiktokStats(handle);
+    changed = true;
+    console.log("tiktok", name, tiktok[name]);
+  } catch (e) {
+    console.warn(`[stats] tiktok ${name}: ${e.message}. Keeping previous values.`);
+    tiktok[name] = previous.tiktok?.[name] ?? null;
+  }
+}
+
+// Instagram has no public endpoint without login: values are kept as they are
+// in stats.json (edit them by hand, or wire the Instagram Graph API later).
+const instagram = previous.instagram ?? { lorenzo: null, leonardo: null };
+
 if (!changed) {
   console.warn("[stats] nothing refreshed, leaving stats.json untouched");
   process.exit(0);
 }
 
-const all = Object.values(youtube).filter(Boolean);
+const sum = (obj, key) => Object.values(obj).reduce((a, c) => a + (c?.[key] || 0), 0);
 const data = {
   updatedAt: new Date().toISOString(),
   youtube,
+  tiktok,
+  instagram,
   totals: {
-    youtubeViews: all.reduce((a, c) => a + c.views, 0),
-    youtubeSubscribers: all.reduce((a, c) => a + c.subscribers, 0),
-    videos: all.reduce((a, c) => a + (c.videos || 0), 0),
+    youtubeViews: sum(youtube, "views"),
+    youtubeSubscribers: sum(youtube, "subscribers"),
+    videos: sum(youtube, "videos"),
+    tiktokFollowers: sum(tiktok, "followers"),
+    tiktokLikes: sum(tiktok, "likes"),
+    instagramFollowers: sum(instagram, "followers"),
   },
 };
+data.totals.followers = data.totals.youtubeSubscribers + data.totals.tiktokFollowers + data.totals.instagramFollowers;
 await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
 console.log("[stats] written", data.totals);
