@@ -1,0 +1,33 @@
+name: Update audience stats
+
+# Every Monday 06:00 UTC, refresh public/stats.json with the riders' YouTube
+# numbers. The live site reads this file straight from GitHub, so the Views
+# section updates without republishing the site.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update-stats.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet public/stats.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/stats.json
+          git commit -m "chore: weekly audience stats refresh"
+          git push

@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
+import hug from "@/assets/pro/lorenzo-hug.jpg";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -63,24 +64,30 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-32 bg-card text-card-foreground">
-      <div className="container mx-auto px-4 max-w-2xl">
+    <section id="contact" className="relative py-24 md:py-36 bg-card overflow-hidden">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
         >
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-4">
-            WANT TO JOIN<br />
-            <span className="text-card-foreground">OUR FAMILY?</span>
+          <p className="eyebrow mb-5">Contact</p>
+          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl mb-6">
+            Join the
+            <br />
+            <span className="text-brand">family</span>
           </h2>
-          <p className="text-card-foreground/60 text-lg">
-            Get in touch for collaborations, sponsorships, or just to say hi.
+          <p className="text-muted-foreground text-lg max-w-md mb-10">
+            Sponsorships, content, events and media. Tell us what you have in mind and the team will get back to you.
           </p>
+          <div className="relative hidden lg:block aspect-[4/3] overflow-hidden rounded-sm">
+            <img src={hug} alt="Celebrating at Red Bull King of the Air" className="h-full w-full object-cover" loading="lazy" />
+            <div className="absolute inset-0 bg-gradient-to-t from-card/70 to-transparent" />
+          </div>
         </motion.div>
-
+        <div>
         {isSuccess ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -93,7 +100,7 @@ const ContactSection = () => {
             <Button
               onClick={() => setIsSuccess(false)}
               variant="outline"
-              className="mt-6 border-card-foreground/30 text-card-foreground hover:bg-card-foreground/10 hover:text-card-foreground"
+              className="mt-6 border-card-foreground/30 text-card-foreground hover:bg-card-foreground/10 hover:text-muted-foreground text-xs uppercase tracking-[0.2em]"
             >
               Send Another Message
             </Button>
@@ -111,11 +118,11 @@ const ContactSection = () => {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-card-foreground">Name</FormLabel>
+                      <FormLabel className="text-muted-foreground text-xs uppercase tracking-[0.2em]">Name</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Your name"
-                          className="bg-background border-border focus:border-primary"
+                          className="h-12 bg-background border-border focus-visible:ring-brand"
                           {...field}
                         />
                       </FormControl>
@@ -129,12 +136,12 @@ const ContactSection = () => {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-card-foreground">Email</FormLabel>
+                      <FormLabel className="text-muted-foreground text-xs uppercase tracking-[0.2em]">Email</FormLabel>
                       <FormControl>
                         <Input
                           type="email"
                           placeholder="your@email.com"
-                          className="bg-background border-border focus:border-primary"
+                          className="h-12 bg-background border-border focus-visible:ring-brand"
                           {...field}
                         />
                       </FormControl>
@@ -148,12 +155,12 @@ const ContactSection = () => {
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-card-foreground">Message</FormLabel>
+                      <FormLabel className="text-muted-foreground text-xs uppercase tracking-[0.2em]">Message</FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Tell us about your collaboration idea..."
                           rows={5}
-                          className="bg-background border-border focus:border-primary resize-none"
+                          className="bg-background border-border focus-visible:ring-brand resize-none"
                           {...field}
                         />
                       </FormControl>
@@ -166,7 +173,7 @@ const ContactSection = () => {
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="w-full bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-medium tracking-wider uppercase"
+                  className="w-full h-14 rounded-full bg-brand text-white hover:bg-brand/90 font-semibold tracking-[0.18em] uppercase glow-brand"
                 >
                   {isSubmitting ? (
                     <>
@@ -184,6 +191,8 @@ const ContactSection = () => {
             </Form>
           </motion.div>
         )}
+        </div>
+        </div>
       </div>
     </section>
   );

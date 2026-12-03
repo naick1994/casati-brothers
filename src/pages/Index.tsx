@@ -2,139 +2,134 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import StorySection from "@/components/StorySection";
 import AthleteSection from "@/components/AthleteSection";
+import WatchSection from "@/components/WatchSection";
+import ViewsSection from "@/components/ViewsSection";
+import ResultsSection from "@/components/ResultsSection";
+import SocialSection from "@/components/SocialSection";
+import ShopSection from "@/components/ShopSection";
 import GallerySection from "@/components/GallerySection";
 import SponsorsSection from "@/components/SponsorsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import { socials } from "@/data/content";
 
-import lorenzoProfile from "@/assets/lorenzo-kota-trophy.jpg";
-import leonardoProfile from "@/assets/mykonos-2026-champion.jpg";
-// Import basati sul CONTENUTO REALE dei file
-import sponsorHarlem from "@/assets/sponsor-ridesk.png";      // sponsor-ridesk.png contiene Harlem
-import sponsorMobiMatter from "@/assets/sponsor-harlem.png";  // sponsor-harlem.png contiene MobiMatter
-import sponsorRidesk from "@/assets/sponsor-mobimatter.png";  // sponsor-mobimatter.png contiene Ridesk
-import sponsorMystic from "@/assets/sponsor-mystic.webp";
-import sponsorSurfr from "@/assets/sponsor-surfr.webp";
+import lorenzoBanner from "@/assets/pro/lorenzo-flip-clouds.jpg";
+import lorenzoS1 from "@/assets/pro/lorenzo-kota-mask.jpg";
+import lorenzoS2 from "@/assets/pro/lorenzo-megaloop-champagne.jpg";
+import lorenzoS3 from "@/assets/pro/lorenzo-scream.jpg";
 
-// Lorenzo Casati Data
+import leoBanner from "@/assets/pro/leo-wave-spray.jpg";
+import leoS1 from "@/assets/mykonos-2026-champion.jpg";
+import leoS2 from "@/assets/pro/leo-bigair-clouds.jpg";
+import leoS3 from "@/assets/pro/leo-kota-bw.jpg";
+
 const lorenzoAchievements = [
-  { title: "BIG AIR WORLD CHAMPION 2025", icon: "gold" as const },
-  { title: "RED BULL KING OF THE AIR 2022, 2025 (2x Winner)", icon: "gold" as const },
-  { title: "RED BULL MEGALOOP WINNER 2025", icon: "gold" as const },
+  { title: "GKA Big Air World Champion 2025", icon: "gold" as const },
+  { title: "Red Bull King of the Air 2022 + 2025", icon: "gold" as const },
+  { title: "Red Bull Megaloop 2025", icon: "gold" as const },
   { title: "Best Rider of the Year 2024", icon: "gold" as const },
 ];
 
 const lorenzoOtherAchievements = [
-  "2nd Place Capital.com GKA Big Air World Cup Mykonos 2026",
-  "3rd in the World GKA Big Air 2026",
-  "2nd Place Red Bull King of the Air 2024",
-  "Winner of Mystic's Move of the Day at Red Bull King Of The Air 2023",
-  "Winner of Red Bull King Of The Air Qualifier 2024 Cold Hawaii",
-  "Winner of Red Bull King Of The Air Qualifier 2024, 2025 Tarifa",
+  "First athlete to land the Triple Loop",
+  "2nd Capital.com GKA Big Air World Cup Mykonos 2026",
+  "3rd GKA Big Air World Ranking 2026",
+  "2nd Red Bull King of the Air 2024",
+  "Mystic Move of the Day, Red Bull King of the Air 2023",
+  "Winner Red Bull King of the Air Qualifier 2024, Cold Hawaii",
+  "Winner Red Bull King of the Air Qualifier 2024 + 2025, Tarifa",
   "Big Air BAKL World Champion 2022",
-  "Strapless Spanish Champion 2021 + 2022",
-  "Wave Spanish Champion 2022",
-  "2nd Place Cold Hawaii Games 2021 + 2022",
-  "3rd in the World in Strapless Big Air 2022 GKA",
-  "3rd in the World in Twintip Big Air 2023 GKA",
-  "2nd Place GKA Hydrofoil World Cup in Sylt",
-  "2nd Place GKA Strapless World Cup in Sylt",
-  "2nd Place GKA Strapless World Cup Jericoacoara",
-  "2nd Place GKA Twintip World Cup Jericoacoara",
-  "3rd in the World in Strapless Big Air 2023 GKA",
-  "2nd Place Lords of Tram GKA Twintip World Cup 2025",
-  "First athlete to perform the Triple Loop",
+  "Spanish Strapless Champion 2021 + 2022",
+  "Spanish Wave Champion 2022",
+  "2nd Cold Hawaii Games 2021 + 2022",
+  "3rd GKA Strapless Big Air World Ranking 2022 + 2023",
+  "3rd GKA Twintip Big Air World Ranking 2023",
+  "2nd GKA Hydrofoil World Cup, Sylt",
+  "2nd GKA Strapless World Cup, Sylt",
+  "2nd GKA Strapless World Cup, Jericoacoara",
+  "2nd GKA Twintip World Cup, Jericoacoara",
+  "2nd Lords of Tram GKA Twintip World Cup 2025",
 ];
 
-const lorenzoSocials = {
-  instagram: "https://www.instagram.com/lorenzo__casati",
-  youtube: "https://www.youtube.com/@lorenzocasati1",
-  tiktok: "https://www.tiktok.com/@lorenzo__casati",
-};
-
-const lorenzoBio = {
-  birthDate: "November 25, 2005",
-  birthPlace: "Como, Italy",
-  basedIn: "Gran Canaria & Tarifa, Spain",
-  quote: "Embrace the elements, follow your passions, unleash your full power.",
-};
-
-// Leonardo Casati Data
 const leonardoAchievements = [
-  { title: "GKA BIG AIR WORLD CHAMPION 2026", icon: "gold" as const },
-  { title: "Winner Capital.com GKA Big Air World Cup Mykonos 2026", icon: "gold" as const },
-  { title: "2nd Place RED BULL KING OF THE AIR 2025", icon: "silver" as const },
-  { title: "3rd Place GKA Lords of Trams 2025", icon: "bronze" as const },
+  { title: "GKA Big Air World Champion 2026", icon: "gold" as const },
+  { title: "Winner GKA Big Air World Cup Greece 2026", icon: "gold" as const },
+  { title: "2nd Red Bull King of the Air 2025", icon: "silver" as const },
   { title: "4x Junior World Champion", icon: "gold" as const },
-  { title: "3rd GKA Big Air Hydrofoil World Ranking", icon: "bronze" as const },
 ];
 
 const leonardoOtherAchievements = [
-  "Top 5 in the World",
+  "3rd GKA Lords of Tram 2025",
+  "3rd GKA Big Air Hydrofoil World Ranking",
   "BAKL Big Break Winner 2024",
-  "Multiple Junior Podiums",
-];
-
-const leonardoSocials = {
-  instagram: "https://www.instagram.com/casatileonardo",
-  youtube: "https://www.youtube.com/channel/UCqWpcWZ7HObL7lRMVi-rkXg",
-  tiktok: "https://www.tiktok.com/@leonardo_casati",
-};
-
-const leonardoBio = {
-  birthDate: "June 10, 2009",
-  birthPlace: "Como, Italy",
-  basedIn: "Gran Canaria & Tarifa, Spain",
-  quote: "Dream big, ride bigger.",
-};
-
-// Sponsors
-// Sponsors - ORDINE DEFINITIVO
-const sponsors = [
-  // 1. Harlem
-  { name: "Harlem", logo: sponsorHarlem, url: "https://harlemkitesurfing.com/" },
-  // 2. Mystic
-  { name: "Mystic", logo: sponsorMystic, url: "https://www.mysticboarding.com/" },
-  // 3. Surfr
-  { name: "Surfr", logo: sponsorSurfr, url: "https://www.thesurfr.app/" },
-  // 4. MobiMatter
-  { name: "MobiMatter", logo: sponsorMobiMatter, url: "https://mobimatter.com/it/?utm_source=casatibrothers&utm_medium=referral&utm_campaign=casatibrothers-partnership" },
-  // 5. Ridesk
-  { name: "Ridesk", logo: sponsorRidesk, url: "https://www.ridesk.app/" },
+  "Junior World Champion Strapless 2022 + 2024",
+  "U14 World Champion Freestyle + Big Air 2019",
+  "Multiple junior podiums",
 ];
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <div className="grain" aria-hidden />
       <Navigation />
       <HeroSection />
       <StorySection />
-      
+
       <AthleteSection
         id="lorenzo"
-        name="LORENZO CASATI"
-        subtitle="World Champion"
-        image={lorenzoProfile}
+        index="02"
+        firstName="Lorenzo"
+        lastName="Casati"
+        subtitle="GKA Big Air World Champion 2025"
+        banner={lorenzoBanner}
+        bannerPosition="center 35%"
+        strip={[
+          { src: lorenzoS1, alt: "Lorenzo with the King of the Air trophy" },
+          { src: lorenzoS2, alt: "Lorenzo celebrating the Red Bull Megaloop win" },
+          { src: lorenzoS3, alt: "Lorenzo celebrating in Cape Town" },
+        ]}
         achievements={lorenzoAchievements}
         otherAchievements={lorenzoOtherAchievements}
-        socials={lorenzoSocials}
-        bio={lorenzoBio}
+        socials={socials.lorenzo}
+        facts={[
+          { label: "Born", value: "25 Nov 2005, Como" },
+          { label: "Based in", value: "Gran Canaria & Tarifa" },
+          { label: "Disciplines", value: "Big Air, Megaloop, Strapless, Wave, Foil" },
+        ]}
+        quote="Embrace the elements, follow your passions, unleash your full power."
       />
-      
+
       <AthleteSection
         id="leonardo"
-        name="LEONARDO CASATI"
-        subtitle="Rising Legend"
-        image={leonardoProfile}
+        index="03"
+        firstName="Leonardo"
+        lastName="Casati"
+        subtitle="GKA Big Air World Champion 2026"
+        banner={leoBanner}
+        bannerPosition="center 60%"
+        strip={[
+          { src: leoS1, alt: "Leonardo, World Champion in Mykonos 2026" },
+          { src: leoS2, alt: "Leonardo boosting at Lords of Tram" },
+          { src: leoS3, alt: "Leonardo at Red Bull King of the Air" },
+        ]}
         achievements={leonardoAchievements}
         otherAchievements={leonardoOtherAchievements}
-        socials={leonardoSocials}
-        bio={leonardoBio}
-        reversed
+        socials={socials.leonardo}
+        facts={[
+          { label: "Born", value: "10 Jun 2009, Como" },
+          { label: "Based in", value: "Gran Canaria & Tarifa" },
+          { label: "Disciplines", value: "Big Air, Strapless, Wave, Foil" },
+        ]}
+        quote="Dream big, ride bigger."
       />
-      
+
+      <WatchSection />
+      <ViewsSection />
+      <ResultsSection />
+      <SocialSection />
+      <ShopSection />
       <GallerySection />
-      <SponsorsSection sponsors={sponsors} />
+      <SponsorsSection />
       <ContactSection />
       <Footer />
     </div>

@@ -1,0 +1,11 @@
+{
+  "name": "Casati Brothers",
+  "short_name": "Casati",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#090b0d",
+  "background_color": "#090b0d",
+  "display": "standalone"
+}

@@ -2,40 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap');
-
 @layer base {
   :root {
-    /* Cream / ink palette — aligned with docu.casatibrothers.com */
-    --background: 45 14% 96%;       /* #f5f4f1 warm cream */
-    --foreground: 0 0% 5%;          /* #0c0c0c near-black */
+    /* Night ink + Casati azzurro */
+    --background: 210 14% 4%;       /* #090b0d */
+    --foreground: 40 20% 95%;       /* warm white */
 
-    --card: 0 0% 5%;                /* dark film sections */
-    --card-foreground: 0 0% 95%;
+    --card: 210 12% 7%;             /* #101315 raised panels */
+    --card-foreground: 40 20% 95%;
 
-    --popover: 45 10% 92%;
-    --popover-foreground: 0 0% 5%;
+    --popover: 210 12% 7%;
+    --popover-foreground: 40 20% 95%;
 
-    --primary: 0 0% 5%;             /* ink black */
-    --primary-foreground: 45 14% 96%;
+    --primary: 40 20% 95%;
+    --primary-foreground: 210 14% 4%;
 
-    --secondary: 45 10% 92%;        /* #ecebe7 paper-2 */
-    --secondary-foreground: 0 0% 5%;
+    --secondary: 210 10% 11%;
+    --secondary-foreground: 40 20% 95%;
 
-    --muted: 45 8% 90%;
-    --muted-foreground: 40 4% 43%;  /* #6f6e6a */
+    --muted: 210 10% 11%;
+    --muted-foreground: 210 6% 62%;
 
-    --accent: 0 0% 5%;
-    --accent-foreground: 45 14% 96%;
+    --accent: 202 61% 52%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 88%;
-    --input: 45 10% 92%;
-    --ring: 0 0% 5%;
+    --border: 210 8% 16%;
+    --input: 210 10% 11%;
+    --ring: 202 61% 52%;
 
-    --radius: 0.125rem;
+    /* Casati brand azzurro #3A9DD2 */
+    --brand: 202 61% 52%;
+    --brand-foreground: 0 0% 100%;
+    --gold: 43 90% 58%;
+
+    --radius: 0.25rem;
   }
 }
 
@@ -46,19 +49,27 @@
 
   html {
     scroll-behavior: smooth;
+    background: hsl(var(--background));
   }
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Manrope', -apple-system, sans-serif;
-    font-weight: 400;
-    line-height: 1.7;
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-display {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bowlby One', 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    line-height: 0.92;
+  }
+
+  ::selection {
+    background: hsl(var(--brand));
+    color: white;
   }
 }
 
@@ -66,9 +77,9 @@
 .grain {
   position: fixed;
   inset: -160px;
-  z-index: 8;
+  z-index: 60;
   pointer-events: none;
-  opacity: .045;
+  opacity: .05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 1.05s steps(5) infinite;
   will-change: transform;
@@ -81,15 +92,69 @@
   80%  { transform: translate(13px,11px) }
   100% { transform: translate(0,0) }
 }
-@media (prefers-reduced-motion: reduce) {
-  .grain { animation: none; opacity: .03; }
-}
 
 @layer utilities {
-  .grayscale-img {
-    filter: grayscale(100%) contrast(1.05);
+  .text-brand { color: hsl(var(--brand)); }
+  .bg-brand { background-color: hsl(var(--brand)); }
+  .text-gold { color: hsl(var(--gold)); }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--foreground) / 0.35);
   }
-  .glow-magenta {
-    box-shadow: none;
+  .text-outline-brand {
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--brand));
   }
+
+  .glow-brand {
+    box-shadow: 0 0 0 1px hsl(var(--brand) / 0.4), 0 12px 40px -8px hsl(var(--brand) / 0.6);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: hsl(var(--brand));
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2.2rem;
+    height: 1px;
+    background: hsl(var(--brand));
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Infinite marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee-reverse { animation-direction: reverse; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ken-burns {
+  animation: kenburns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes kenburns {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.08) translate(-1.2%, -1.2%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; opacity: .03; }
+  .ken-burns, .marquee { animation: none; }
 }

@@ -1,8 +1,6 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { Trophy, ChevronDown, ChevronUp, Instagram, Youtube } from "lucide-react";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Trophy, Plus, Minus, Instagram, Youtube, ArrowUpRight, Quote } from "lucide-react";
 import TikTokIcon from "./TikTokIcon";
 
 interface Achievement {
@@ -10,189 +8,199 @@ interface Achievement {
   icon?: "gold" | "silver" | "bronze";
 }
 
-interface SocialLinks {
-  instagram?: string;
-  youtube?: string;
-  tiktok?: string;
-}
-
-interface BioInfo {
-  birthDate?: string;
-  birthPlace?: string;
-  basedIn?: string;
-  quote?: string;
-}
-
 interface AthleteSectionProps {
   id: string;
-  name: string;
+  index: string;
+  firstName: string;
+  lastName: string;
   subtitle: string;
-  image: string;
+  banner: string;
+  bannerPosition?: string;
+  strip: { src: string; alt: string }[];
   achievements: Achievement[];
   otherAchievements: string[];
-  reversed?: boolean;
-  socials?: SocialLinks;
-  bio?: BioInfo;
+  socials: { handle: string; instagram: string; youtube: string; tiktok: string };
+  facts: { label: string; value: string }[];
+  quote: string;
 }
 
-const getIconColor = (icon?: "gold" | "silver" | "bronze") => {
-  switch (icon) {
-    case "gold":
-      return "text-yellow-400";
-    case "silver":
-      return "text-gray-300";
-    case "bronze":
-      return "text-amber-500";
-    default:
-      return "text-card-foreground";
-  }
+const medal = {
+  gold: "text-gold",
+  silver: "text-zinc-300",
+  bronze: "text-amber-600",
 };
 
 const AthleteSection = ({
   id,
-  name,
+  index,
+  firstName,
+  lastName,
   subtitle,
-  image,
+  banner,
+  bannerPosition = "center",
+  strip,
   achievements,
   otherAchievements,
-  reversed = false,
   socials,
-  bio,
+  facts,
+  quote,
 }: AthleteSectionProps) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const nameX = useTransform(scrollYProgress, [0, 1], ["4%", "-4%"]);
 
   return (
-    <section id={id} className="py-20 md:py-32 bg-card text-card-foreground">
-      <div className="container mx-auto px-4">
-        <div className={`grid md:grid-cols-2 gap-12 md:gap-20 items-center ${reversed ? "md:flex-row-reverse" : ""}`}>
-          {/* Image */}
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: reversed ? 50 : -50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className={reversed ? "md:order-2" : ""}
+    <section id={id} className="relative">
+      {/* Banner */}
+      <div ref={ref} className="relative h-[78vh] min-h-[520px] overflow-hidden">
+        <motion.img
+          src={banner}
+          alt={`${firstName} ${lastName}`}
+          style={{ y: imgY, objectPosition: bannerPosition }}
+          className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent" />
+
+        <div className="absolute inset-x-0 bottom-0 container mx-auto px-4 pb-10 md:pb-16">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="eyebrow mb-4"
           >
-            <div className="relative aspect-[3/4] overflow-hidden rounded-lg">
-              <img
-                src={image}
-                alt={name}
-                className="w-full h-full object-cover grayscale-img"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
+            {index} / The rider
+          </motion.p>
+          <motion.h2 style={{ x: nameX }} className="font-display text-[15vw] md:text-[10vw] leading-[0.82]">
+            <span className="block text-outline">{firstName}</span>
+            <span className="block text-white">{lastName}</span>
+          </motion.h2>
+          <div className="mt-5 inline-flex items-center gap-3 rounded-full bg-white/10 backdrop-blur-md px-4 py-2 border border-white/15">
+            <Trophy size={16} className="text-gold" />
+            <span className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-white">{subtitle}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="container mx-auto px-4 py-16 md:py-24">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Left: facts, quote, socials */}
+          <div className="lg:col-span-4">
+            <dl className="divide-y divide-border border-y border-border">
+              {facts.map((f) => (
+                <div key={f.label} className="flex justify-between gap-6 py-4">
+                  <dt className="text-xs uppercase tracking-[0.2em] text-muted-foreground pt-0.5">{f.label}</dt>
+                  <dd className="text-right font-medium">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <blockquote className="mt-10 text-2xl font-semibold leading-snug">
+              <Quote size={34} className="text-brand mb-3" fill="currentColor" strokeWidth={0} />
+              {quote}
+            </blockquote>
+
+            <div className="mt-10 flex flex-wrap gap-2">
+              <a
+                href={socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5"
+              >
+                <Instagram size={17} />
+                {socials.handle}
+                <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100" />
+              </a>
+              <a
+                href={socials.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="grid h-12 w-12 place-items-center rounded-full border border-border hover:border-brand hover:text-brand transition-colors"
+              >
+                <Youtube size={19} />
+              </a>
+              <a
+                href={socials.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="grid h-12 w-12 place-items-center rounded-full border border-border hover:border-brand hover:text-brand transition-colors"
+              >
+                <TikTokIcon size={18} />
+              </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, x: reversed ? -50 : 50 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className={reversed ? "md:order-1" : ""}
-          >
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-2">
-              {name}
-            </h2>
-            <p className="text-card-foreground/70 text-lg md:text-xl uppercase tracking-wider mb-4">
-              {subtitle}
-            </p>
-
-            {/* Social Links */}
-            {socials && (
-              <div className="flex gap-4 mb-6">
-                {socials.instagram && (
-                  <a
-                    href={socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-card-foreground/40 hover:text-card-foreground transition-colors"
-                    aria-label="Instagram"
-                  >
-                    <Instagram size={24} />
-                  </a>
-                )}
-                {socials.youtube && (
-                  <a
-                    href={socials.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-card-foreground/40 hover:text-card-foreground transition-colors"
-                    aria-label="YouTube"
-                  >
-                    <Youtube size={24} />
-                  </a>
-                )}
-                {socials.tiktok && (
-                  <a
-                    href={socials.tiktok}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-card-foreground/40 hover:text-card-foreground transition-colors"
-                    aria-label="TikTok"
-                  >
-                    <TikTokIcon size={24} />
-                  </a>
-                )}
-              </div>
-            )}
-
-            {/* Bio Info */}
-            {bio && (
-              <div className="mb-6 space-y-2 text-sm text-card-foreground/60">
-                {bio.birthDate && bio.birthPlace && (
-                  <p>Born: {bio.birthDate} — {bio.birthPlace}</p>
-                )}
-                {bio.basedIn && (
-                  <p>Based in: {bio.basedIn}</p>
-                )}
-                {bio.quote && (
-                  <blockquote className="mt-4 pl-4 border-l-2 border-card-foreground/30 italic text-card-foreground text-base">
-                    "{bio.quote}"
-                  </blockquote>
-                )}
-              </div>
-            )}
-
-            {/* Achievements */}
-            <div className="space-y-4 mb-8">
-              {achievements.map((achievement, index) => (
+          {/* Right: titles */}
+          <div className="lg:col-span-8">
+            <div className="grid sm:grid-cols-2 gap-3">
+              {achievements.map((a, i) => (
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                  className="flex items-start gap-3"
+                  key={a.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.6, delay: i * 0.07 }}
+                  className="group relative overflow-hidden rounded-sm border border-border bg-card p-6 transition-colors hover:border-brand/60"
                 >
-                  <Trophy className={`w-5 h-5 mt-1 flex-shrink-0 ${getIconColor(achievement.icon)}`} />
-                  <span className="text-card-foreground font-medium text-base md:text-lg">
-                    {achievement.title}
-                  </span>
+                  <Trophy className={`mb-6 ${medal[a.icon ?? "gold"]}`} size={26} />
+                  <p className="font-display text-xl md:text-2xl leading-tight">{a.title}</p>
+                  <div className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100" />
                 </motion.div>
               ))}
             </div>
 
-            {/* Other Achievements - Collapsible */}
             {otherAchievements.length > 0 && (
-              <Collapsible open={isOpen} onOpenChange={setIsOpen}>
-                <CollapsibleTrigger className="flex items-center gap-2 text-card-foreground/50 hover:text-card-foreground transition-colors">
-                  <span className="uppercase tracking-wider text-sm">Other Results</span>
-                  {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
-                </CollapsibleTrigger>
-                <CollapsibleContent className="mt-4">
-                  <ul className="space-y-2 text-card-foreground/60 text-sm md:text-base">
-                    {otherAchievements.map((achievement, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-card-foreground/50 rounded-full flex-shrink-0" />
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
-                </CollapsibleContent>
-              </Collapsible>
+              <div className="mt-6 border-t border-border">
+                <button
+                  onClick={() => setOpen(!open)}
+                  className="flex w-full items-center justify-between py-5 text-left text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  All results ({otherAchievements.length})
+                  {open ? <Minus size={18} /> : <Plus size={18} />}
+                </button>
+                <motion.ul
+                  initial={false}
+                  animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden grid sm:grid-cols-2 gap-x-8"
+                >
+                  {otherAchievements.map((r) => (
+                    <li key={r} className="flex gap-3 border-b border-border/60 py-3 text-sm text-muted-foreground">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                      {r}
+                    </li>
+                  ))}
+                </motion.ul>
+              </div>
             )}
-          </motion.div>
+          </div>
+        </div>
+
+        {/* Photo strip */}
+        <div className="mt-16 grid grid-cols-3 gap-2 md:gap-3">
+          {strip.map((p, i) => (
+            <motion.div
+              key={p.src}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: i * 0.1 }}
+              className={`group overflow-hidden rounded-sm ${i === 1 ? "aspect-[3/4] md:-mt-10" : "aspect-[3/4]"}`}
+            >
+              <img
+                src={p.src}
+                alt={p.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

@@ -6,51 +6,43 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 // Mykonos 2026 — GKA Big Air World Cup
 import mykonos2026Podium from "@/assets/mykonos-2026-podium.jpg";
 import mykonos2026Family from "@/assets/mykonos-2026-family.jpg";
-import mykonos2026Champion from "@/assets/mykonos-2026-champion.jpg";
 
 // Brothers together
-import brothersKotaInterview from "@/assets/brothers-kota-interview.jpg";
-import brothersHelmetsPortrait from "@/assets/brothers-helmets-portrait.jpg";
 import brothersTrophies from "@/assets/brothers-trophies.jpg";
-import brothersDivisionBoard from "@/assets/brothers-division-board.jpg";
 
 // Lorenzo photos
 import lorenzoVictory from "@/assets/lorenzo-victory.jpg";
 import lorenzoMegaloop from "@/assets/lorenzo-megaloop-podium.jpg";
 import lorenzoTarifa1 from "@/assets/lorenzo-tarifa-1.jpg";
-import lorenzoTarifa2 from "@/assets/lorenzo-tarifa-2.jpg";
 import lorenzoTrick from "@/assets/lorenzo-trick.jpg";
-import lorenzoCelebration from "@/assets/lorenzo-celebration.jpg";
 
 // Leonardo photos
-import leonardoPortrait from "@/assets/leonardo-portrait-bw.jpg";
 import leonardoBigair1 from "@/assets/leonardo-bigair-1.jpg";
-import leonardoBigair2 from "@/assets/leonardo-bigair-2.jpg";
 import leonardoCompetition from "@/assets/leonardo-competition.jpg";
-import leonardoLaunch from "@/assets/leonardo-launch.jpg";
-import leonardoBeach from "@/assets/leonardo-beach.jpg";
+
+import harlemFlip from "@/assets/pro/harlem-flip.jpg";
+import kotaPodium from "@/assets/pro/kota-podium-capetown.jpg";
+import kotaCrowd from "@/assets/pro/kota-celebration-crowd.jpg";
+import lorenzoTable from "@/assets/pro/lorenzo-mask-tablemountain.jpg";
+import leoSky from "@/assets/pro/leo-bigair-sky.jpg";
+import lorenzoYellow from "@/assets/pro/lorenzo-yellow-trophy.jpg";
 
 // Gallery images - balanced mix of brothers, Lorenzo, and Leonardo
 const defaultImages = [
-  { src: mykonos2026Champion, alt: "Leonardo Casati - GKA Big Air World Champion 2026 Mykonos" },
+  { src: kotaPodium, alt: "Red Bull King of the Air 2025 podium, Cape Town" },
+  { src: lorenzoTable, alt: "Lorenzo Casati, King of the Air 2025" },
+  { src: leoSky, alt: "Leonardo Casati, Big Air" },
+  { src: kotaCrowd, alt: "Celebrating at Red Bull King of the Air" },
+  { src: lorenzoYellow, alt: "Lorenzo Casati with the trophy" },
   { src: mykonos2026Podium, alt: "Casati Brothers - GKA Big Air World Cup Mykonos 2026 Podium" },
   { src: mykonos2026Family, alt: "Casati Brothers & Renato - Mykonos 2026" },
-  { src: brothersKotaInterview, alt: "Lorenzo e Leonardo - Red Bull KOTA Interview" },
   { src: lorenzoVictory, alt: "Lorenzo Casati - Victory Celebration" },
-  { src: leonardoPortrait, alt: "Leonardo Casati - Portrait" },
-  { src: brothersHelmetsPortrait, alt: "Casati Brothers - Mystic Helmets" },
   { src: leonardoBigair1, alt: "Leonardo Casati - Big Air" },
   { src: lorenzoMegaloop, alt: "Lorenzo Casati - Megaloop Podium" },
   { src: brothersTrophies, alt: "Casati Brothers - Trophies on Beach" },
-  { src: lorenzoTarifa1, alt: "Lorenzo Casati - Tarifa Action" },
+  { src: harlemFlip, alt: "Flip with the Harlem setup" },
   { src: leonardoCompetition, alt: "Leonardo Casati - Competition" },
-  { src: brothersDivisionBoard, alt: "Casati Brothers - Competition Board" },
   { src: lorenzoTrick, alt: "Lorenzo Casati - Trick" },
-  { src: leonardoBigair2, alt: "Leonardo Casati - Big Air Jump" },
-  { src: lorenzoTarifa2, alt: "Lorenzo Casati - Tarifa Sunset" },
-  { src: leonardoLaunch, alt: "Leonardo Casati - Launch" },
-  { src: lorenzoCelebration, alt: "Lorenzo Casati - Celebration" },
-  { src: leonardoBeach, alt: "Leonardo Casati - Beach Session" },
 ];
 
 interface GallerySectionProps {
@@ -85,15 +77,16 @@ const GallerySection = ({ images = defaultImages }: GallerySectionProps) => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-14"
         >
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
-            EPIC <span className="text-primary">MOMENTS</span>
+          <p className="eyebrow mb-5">Gallery</p>
+          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl">
+            Epic <span className="text-brand">moments</span>
           </h2>
         </motion.div>
 
         {/* Gallery Grid - Dynamic layout based on image count */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 [grid-auto-flow:dense]">
           {images.map((image, index) => (
             <motion.div
               key={index}
@@ -101,14 +94,14 @@ const GallerySection = ({ images = defaultImages }: GallerySectionProps) => {
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.4) }}
               onClick={() => openLightbox(index)}
-              className="cursor-pointer group relative overflow-hidden rounded-lg aspect-square"
+              className={`cursor-pointer group relative overflow-hidden rounded-sm ${index % 7 === 0 ? "col-span-2 row-span-2" : ""} aspect-square`}
             >
               <img
                 src={image.src}
                 alt={image.alt}
-                className="w-full h-full object-cover grayscale-img group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300" />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
             </motion.div>
           ))}
         </div>
@@ -120,7 +113,7 @@ const GallerySection = ({ images = defaultImages }: GallerySectionProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={closeLightbox}
         >
           <button
