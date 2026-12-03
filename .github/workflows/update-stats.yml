@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/update-stats.mjs
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
       - name: Commit if changed
         run: |
           if git diff --quiet public/stats.json; then

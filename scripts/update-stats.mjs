@@ -82,9 +82,29 @@ for (const [name, handle] of Object.entries(tiktokHandles)) {
   }
 }
 
-// Instagram has no public endpoint without login: values are kept as they are
-// in stats.json (edit them by hand, or wire the Instagram Graph API later).
-const instagram = previous.instagram ?? { lorenzo: null, leonardo: null };
+// Instagram: official Graph API "business discovery". Needs IG_TOKEN (a
+// non-expiring System User token) and IG_USER_ID (any Instagram professional
+// account linked to a Facebook Page) as GitHub secrets. Without them, or on
+// error, previous values are kept.
+const instagramHandles = { lorenzo: "lorenzo__casati", leonardo: "casatileonardo" };
+const instagram = {};
+for (const [name, handle] of Object.entries(instagramHandles)) {
+  const { IG_TOKEN, IG_USER_ID } = process.env;
+  try {
+    if (!IG_TOKEN || !IG_USER_ID) throw new Error("IG_TOKEN / IG_USER_ID not set");
+    const fields = `business_discovery.username(${handle}){followers_count,media_count}`;
+    const url = `https://graph.facebook.com/v21.0/${IG_USER_ID}?fields=${encodeURIComponent(fields)}&access_token=${IG_TOKEN}`;
+    const json = await (await fetch(url)).json();
+    const bd = json.business_discovery;
+    if (!bd?.followers_count) throw new Error(json.error?.message || "no data");
+    instagram[name] = { followers: bd.followers_count, posts: bd.media_count };
+    changed = true;
+    console.log("instagram", name, instagram[name]);
+  } catch (e) {
+    console.warn(`[stats] instagram ${name}: ${e.message}. Keeping previous values.`);
+    instagram[name] = previous.instagram?.[name] ?? null;
+  }
+}
 
 if (!changed) {
   console.warn("[stats] nothing refreshed, leaving stats.json untouched");
