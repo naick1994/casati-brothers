@@ -32,7 +32,7 @@ const ResultsSection = () => {
               <span className="text-brand">podiums</span>
             </h2>
             <p className="text-muted-foreground max-w-sm mb-8">
-              Big Air, Megaloop, Strapless, Wave, Hydrofoil. A decade of results across every discipline on the GKA
+              Big Air, Strapless, Wave, Hydrofoil. A decade of results across every discipline on the GKA
               World Tour and every Red Bull stage that matters.
             </p>
             <div className="inline-flex rounded-full border border-border p-1">

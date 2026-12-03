@@ -94,7 +94,7 @@ const Index = () => {
         facts={[
           { label: "Born", value: "25 Nov 2005, Como" },
           { label: "Based in", value: "Gran Canaria & Tarifa" },
-          { label: "Disciplines", value: "Big Air, Megaloop, Strapless, Wave, Foil" },
+          { label: "Disciplines", value: "Big Air, Strapless, Wave, Foil" },
         ]}
         quote="Embrace the elements, follow your passions, unleash your full power."
       />
