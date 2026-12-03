@@ -77,7 +77,7 @@ const ViewsSection = () => {
 
   const headline = [
     { value: t.youtubeViews, label: "YouTube views" },
-    { value: t.followers ?? t.youtubeSubscribers, label: "YouTube + TikTok followers" },
+    { value: t.followers ?? t.youtubeSubscribers, label: t.instagramFollowers ? "Followers across platforms" : "YouTube + TikTok followers" },
     ...(t.tiktokLikes ? [{ value: t.tiktokLikes, label: "TikTok likes" }] : []),
   ];
 
