@@ -2,6 +2,7 @@
 // Runs weekly in the deploy workflow. On any failure it keeps the previous
 // values, so a YouTube hiccup never breaks the build or blanks the section.
 import { readFile, writeFile } from "node:fs/promises";
+import { computeTotals } from "./stats-totals.mjs";
 
 const OUT = new URL("../public/stats.json", import.meta.url);
 const channels = {
@@ -73,7 +74,7 @@ for (const [name, id] of Object.entries(channels)) {
 const tiktok = {};
 for (const [name, handle] of Object.entries(tiktokHandles)) {
   try {
-    tiktok[name] = await tiktokStats(handle);
+    tiktok[name] = { ...previous.tiktok?.[name], ...(await tiktokStats(handle)) };
     changed = true;
     console.log("tiktok", name, tiktok[name]);
   } catch (e) {
@@ -82,50 +83,15 @@ for (const [name, handle] of Object.entries(tiktokHandles)) {
   }
 }
 
-// Instagram: official Graph API "business discovery". Needs IG_TOKEN (a
-// non-expiring System User token) and IG_USER_ID (any Instagram professional
-// account linked to a Facebook Page) as GitHub secrets. Without them, or on
-// error, previous values are kept.
-const instagramHandles = { lorenzo: "lorenzo__casati", leonardo: "casatileonardo" };
-const instagram = {};
-for (const [name, handle] of Object.entries(instagramHandles)) {
-  const { IG_TOKEN, IG_USER_ID } = process.env;
-  try {
-    if (!IG_TOKEN || !IG_USER_ID) throw new Error("IG_TOKEN / IG_USER_ID not set");
-    const fields = `business_discovery.username(${handle}){followers_count,media_count}`;
-    const url = `https://graph.facebook.com/v21.0/${IG_USER_ID}?fields=${encodeURIComponent(fields)}&access_token=${IG_TOKEN}`;
-    const json = await (await fetch(url)).json();
-    const bd = json.business_discovery;
-    if (!bd?.followers_count) throw new Error(json.error?.message || "no data");
-    instagram[name] = { followers: bd.followers_count, posts: bd.media_count };
-    changed = true;
-    console.log("instagram", name, instagram[name]);
-  } catch (e) {
-    console.warn(`[stats] instagram ${name}: ${e.message}. Keeping previous values.`);
-    instagram[name] = previous.instagram?.[name] ?? null;
-  }
-}
+// Instagram is read by the local social agent (scripts/social-agent.mjs).
+const instagram = previous.instagram ?? { lorenzo: null, leonardo: null };
 
 if (!changed) {
   console.warn("[stats] nothing refreshed, leaving stats.json untouched");
   process.exit(0);
 }
 
-const sum = (obj, key) => Object.values(obj).reduce((a, c) => a + (c?.[key] || 0), 0);
-const data = {
-  updatedAt: new Date().toISOString(),
-  youtube,
-  tiktok,
-  instagram,
-  totals: {
-    youtubeViews: sum(youtube, "views"),
-    youtubeSubscribers: sum(youtube, "subscribers"),
-    videos: sum(youtube, "videos"),
-    tiktokFollowers: sum(tiktok, "followers"),
-    tiktokLikes: sum(tiktok, "likes"),
-    instagramFollowers: sum(instagram, "followers"),
-  },
-};
-data.totals.followers = data.totals.youtubeSubscribers + data.totals.tiktokFollowers + data.totals.instagramFollowers;
+const data = { ...previous, updatedAt: new Date().toISOString(), youtube, tiktok, instagram };
+data.totals = computeTotals(data);
 await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
 console.log("[stats] written", data.totals);
