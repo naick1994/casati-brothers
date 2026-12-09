@@ -34,15 +34,16 @@ export const instagramPosts: Record<"lorenzo" | "leonardo", string[]> = {
 
 export const headlineStats = [
   { value: "2", label: "Big Air World Champions in one family" },
-  { value: "2x", label: "Red Bull King of the Air winner" },
+  { value: "3x", label: "Red Bull King of the Air winner" },
   { value: "32.3m", label: "Biggest kiteloop ever done" },
   { value: "1st", label: "Rider in history to land the Triple Loop" },
 ];
 
 export const tickerItems = [
+  "Red Bull King of the Air 2026",
   "GKA Big Air World Champion 2025",
   "GKA Big Air World Champion 2026",
-  "Red Bull King of the Air 2022 + 2025",
+  "Red Bull King of the Air 2022 + 2025 + 2026",
   "Red Bull Megaloop 2025",
   "First Triple Loop in history",
   "4x Junior World Champion",
@@ -106,6 +107,7 @@ export const results: { year: string; items: Result[] }[] = [
   {
     year: "2026",
     items: [
+      { rider: "lorenzo", title: "Red Bull King of the Air, Cape Town", place: "1" },
       { rider: "leonardo", title: "GKA Big Air World Champion", place: "1" },
       { rider: "leonardo", title: "Capital.com GKA Big Air Kite World Cup, Greece", place: "1" },
       { rider: "lorenzo", title: "Capital.com GKA Big Air Kite World Cup, Greece", place: "2" },

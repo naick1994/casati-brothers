@@ -14,13 +14,13 @@ import brothersTrophies from "@/assets/brothers-trophies.jpg";
 import lorenzoVictory from "@/assets/lorenzo-victory.jpg";
 import lorenzoMegaloop from "@/assets/lorenzo-megaloop-podium.jpg";
 import lorenzoTarifa1 from "@/assets/lorenzo-tarifa-1.jpg";
-import lorenzoTrick from "@/assets/lorenzo-trick.jpg";
 
 // Leonardo photos
 import leonardoBigair1 from "@/assets/leonardo-bigair-1.jpg";
 import leonardoCompetition from "@/assets/leonardo-competition.jpg";
 
 import harlemFlip from "@/assets/pro/harlem-flip.jpg";
+import kota2026Podium from "@/assets/pro/kota-2026-podium.jpg";
 import kotaPodium from "@/assets/pro/kota-podium-capetown.jpg";
 import kotaCrowd from "@/assets/pro/kota-celebration-crowd.jpg";
 import lorenzoTable from "@/assets/pro/lorenzo-mask-tablemountain.jpg";
@@ -29,6 +29,7 @@ import lorenzoYellow from "@/assets/pro/lorenzo-yellow-trophy.jpg";
 
 // Gallery images - balanced mix of brothers, Lorenzo, and Leonardo
 const defaultImages = [
+  { src: kota2026Podium, alt: "Lorenzo Casati wins Red Bull King of the Air 2026, Cape Town" },
   { src: kotaPodium, alt: "Red Bull King of the Air 2025 podium, Cape Town" },
   { src: lorenzoTable, alt: "Lorenzo Casati, King of the Air 2025" },
   { src: leoSky, alt: "Leonardo Casati, Big Air" },
@@ -42,7 +43,6 @@ const defaultImages = [
   { src: brothersTrophies, alt: "Casati Brothers - Trophies on Beach" },
   { src: harlemFlip, alt: "Flip with the Harlem setup" },
   { src: leonardoCompetition, alt: "Leonardo Casati - Competition" },
-  { src: lorenzoTrick, alt: "Lorenzo Casati - Trick" },
 ];
 
 interface GallerySectionProps {
