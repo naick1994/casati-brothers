@@ -25,7 +25,8 @@ import leoS3 from "@/assets/pro/leo-kota-bw.jpg";
 const lorenzoAchievements = [
   { title: "Red Bull King of the Air 2026", icon: "gold" as const },
   { title: "GKA Big Air World Champion 2025", icon: "gold" as const },
-  { title: "Red Bull King of the Air 2022 + 2025", icon: "gold" as const },
+  { title: "Red Bull King of the Air 2025", icon: "gold" as const },
+  { title: "Red Bull King of the Air 2022", icon: "gold" as const },
   { title: "Red Bull Megaloop 2025", icon: "gold" as const },
   { title: "Best Rider of the Year 2024", icon: "gold" as const },
 ];
