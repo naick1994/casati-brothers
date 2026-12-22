@@ -2,6 +2,7 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import StorySection from "@/components/StorySection";
 import AthleteSection from "@/components/AthleteSection";
+import NewsSection from "@/components/NewsSection";
 import WatchSection from "@/components/WatchSection";
 import ResultsSection from "@/components/ResultsSection";
 import SocialSection from "@/components/SocialSection";
@@ -10,7 +11,7 @@ import GallerySection from "@/components/GallerySection";
 import SponsorsSection from "@/components/SponsorsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import { socials } from "@/data/content";
+import { socials, lorenzoFullList } from "@/data/content";
 
 import lorenzoBanner from "@/assets/pro/lorenzo-flip-clouds.jpg";
 import lorenzoS1 from "@/assets/pro/lorenzo-kota-mask.jpg";
@@ -28,28 +29,15 @@ const lorenzoAchievements = [
   { title: "Red Bull King of the Air 2025", icon: "gold" as const },
   { title: "Red Bull King of the Air 2022", icon: "gold" as const },
   { title: "Red Bull Megaloop 2025", icon: "gold" as const },
-  { title: "Best Rider of the Year 2024", icon: "gold" as const },
+  { title: "GKA Rider of the Year 2024", icon: "gold" as const },
 ];
 
 const lorenzoOtherAchievements = [
-  "First athlete to land the Triple Loop",
-  "2nd Capital.com GKA Big Air World Cup Mykonos 2026",
-  "3rd GKA Big Air World Ranking 2026",
-  "2nd Red Bull King of the Air 2024",
-  "Mystic Move of the Day, Red Bull King of the Air 2023",
-  "Winner Red Bull King of the Air Qualifier 2024, Cold Hawaii",
-  "Winner Red Bull King of the Air Qualifier 2024 + 2025, Tarifa",
-  "Big Air BAKL World Champion 2022",
-  "Spanish Strapless Champion 2021 + 2022",
-  "Spanish Wave Champion 2022",
-  "2nd Cold Hawaii Games 2021 + 2022",
-  "3rd GKA Strapless Big Air World Ranking 2022 + 2023",
-  "3rd GKA Twintip Big Air World Ranking 2023",
+  ...lorenzoFullList,
   "2nd GKA Hydrofoil World Cup, Sylt",
   "2nd GKA Strapless World Cup, Sylt",
   "2nd GKA Strapless World Cup, Jericoacoara",
   "2nd GKA Twintip World Cup, Jericoacoara",
-  "2nd Lords of Tram GKA Twintip World Cup 2025",
 ];
 
 const leonardoAchievements = [
@@ -126,6 +114,7 @@ const Index = () => {
 
       <WatchSection />
       <ResultsSection />
+      <NewsSection />
       <SocialSection />
       <ShopSection />
       <GallerySection />

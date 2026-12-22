@@ -9,6 +9,7 @@ const navLinks = [
   { href: "#leonardo", label: "Leonardo" },
   { href: "#watch", label: "Watch" },
   { href: "#results", label: "Results" },
+  { href: "#news", label: "News" },
   { href: "#social", label: "Social" },
   { href: "#shop", label: "Shop" },
   { href: "#sponsors", label: "Partners" },

@@ -7,6 +7,8 @@ import sponsorWoo from "@/assets/sponsor-woo.svg";
 import sponsorTribala from "@/assets/sponsor-tribala.svg";
 import sponsorMystic from "@/assets/sponsor-mystic.svg";
 
+import lorenzoResults from "./lorenzo-results.json"; // copied from lorenzocasati.com, edit it there
+import press from "./press.json"; // copied from lorenzocasati.com, edit it there
 import fromYouTube from "./films.json"; // kept up to date by scripts/update-films.mjs
 
 export type Rider = "lorenzo" | "leonardo" | "brothers";
@@ -98,52 +100,31 @@ export interface Result {
   place: "1" | "2" | "3" | "★";
 }
 
-export const results: { year: string; items: Result[] }[] = [
+const leonardoResults: { year: string; items: Result[] }[] = [
   {
     year: "2026",
     items: [
-      { rider: "lorenzo", title: "Red Bull King of the Air, Cape Town", place: "1" },
       { rider: "leonardo", title: "GKA Big Air World Champion", place: "1" },
       { rider: "leonardo", title: "Capital.com GKA Big Air Kite World Cup, Greece", place: "1" },
-      { rider: "lorenzo", title: "Capital.com GKA Big Air Kite World Cup, Greece", place: "2" },
-      { rider: "lorenzo", title: "GKA Big Air World Ranking", place: "3" },
     ],
   },
   {
     year: "2025",
     items: [
-      { rider: "lorenzo", title: "GKA Big Air World Champion", place: "1" },
-      { rider: "lorenzo", title: "Red Bull King of the Air, Cape Town", place: "1" },
       { rider: "leonardo", title: "Red Bull King of the Air, Cape Town", place: "2" },
-      { rider: "lorenzo", title: "Red Bull Megaloop, Noordwijk", place: "1" },
-      { rider: "lorenzo", title: "Red Bull King of the Air Qualifier, Tarifa", place: "1" },
-      { rider: "lorenzo", title: "Lords of Tram GKA Twintip World Cup", place: "2" },
       { rider: "leonardo", title: "GKA Lords of Tram", place: "3" },
     ],
   },
   {
     year: "2024",
     items: [
-      { rider: "lorenzo", title: "Best Rider of the Year", place: "★" },
-      { rider: "lorenzo", title: "Red Bull King of the Air, Cape Town", place: "2" },
-      { rider: "lorenzo", title: "Red Bull King of the Air Qualifiers, Cold Hawaii + Tarifa", place: "1" },
       { rider: "leonardo", title: "Junior World Champion, Strapless", place: "1" },
       { rider: "leonardo", title: "BAKL Big Break", place: "1" },
     ],
   },
   {
-    year: "2023",
-    items: [
-      { rider: "lorenzo", title: "Mystic Move of the Day, Red Bull King of the Air", place: "★" },
-      { rider: "lorenzo", title: "GKA Twintip + Strapless Big Air World Ranking", place: "3" },
-    ],
-  },
-  {
     year: "2022",
     items: [
-      { rider: "lorenzo", title: "Red Bull King of the Air", place: "1" },
-      { rider: "lorenzo", title: "Big Air BAKL World Champion", place: "1" },
-      { rider: "lorenzo", title: "Spanish Champion, Strapless + Wave", place: "1" },
       { rider: "leonardo", title: "Junior World Champion, Strapless", place: "1" },
     ],
   },
@@ -152,6 +133,28 @@ export const results: { year: string; items: Result[] }[] = [
     items: [{ rider: "leonardo", title: "U14 World Champion, Freestyle + Big Air", place: "1" }],
   },
 ];
+
+const places: Record<string, Result["place"]> = { "1st": "1", "2nd": "2", "3rd": "3" };
+const lorenzoYears = Object.entries(lorenzoResults as Record<string, string[]>).map(([year, list]) => ({
+  year,
+  items: list.map((line): Result => {
+    const [place, ...title] = line.split(" ");
+    return { rider: "lorenzo", title: title.join(" "), place: places[place] ?? "★" };
+  }),
+}));
+
+export const results = [...new Set([...lorenzoYears, ...leonardoResults].map((y) => y.year))]
+  .sort((a, b) => b.localeCompare(a))
+  .map((year) => ({ year, items: [...lorenzoYears, ...leonardoResults].filter((y) => y.year === year).flatMap((y) => y.items) }));
+
+// The six titles shown as cards on Lorenzo's profile are left out of his full list below them.
+export const lorenzoFullList = Object.entries(lorenzoResults as Record<string, string[]>)
+  .sort(([a], [b]) => b.localeCompare(a))
+  .flatMap(([year, list]) => list.map((line) => `${line.replace(/^(Award|First) /, "")}, ${year}`))
+  .filter((line) => !/^1st (Red Bull King of the Air, Cape Town|GKA Big Air World Champion|Red Bull Megaloop)|^Rider of the Year/.test(line));
+
+// ---------- News ----------
+export const news = press.filter((n) => n.on.includes("brothers"));
 
 // ---------- Partners ----------
 export const sponsors = [

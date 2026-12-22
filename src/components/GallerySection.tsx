@@ -25,6 +25,7 @@ import kotaPodium from "@/assets/pro/kota-podium-capetown.jpg";
 import kotaCrowd from "@/assets/pro/kota-celebration-crowd.jpg";
 import lorenzoTable from "@/assets/pro/lorenzo-mask-tablemountain.jpg";
 import leoSky from "@/assets/pro/leo-bigair-sky.jpg";
+import ducatiKite from "@/assets/pro/lorenzo-ducati-kite.jpg";
 import lorenzoYellow from "@/assets/pro/lorenzo-yellow-trophy.jpg";
 
 // Gallery images - balanced mix of brothers, Lorenzo, and Leonardo
@@ -32,6 +33,7 @@ const defaultImages = [
   { src: kota2026Podium, alt: "Lorenzo Casati wins Red Bull King of the Air 2026, Cape Town" },
   { src: kotaPodium, alt: "Red Bull King of the Air 2025 podium, Cape Town" },
   { src: lorenzoTable, alt: "Lorenzo Casati, King of the Air 2025" },
+  { src: ducatiKite, alt: "Lorenzo Casati riding the custom Ducati kite" },
   { src: leoSky, alt: "Leonardo Casati, Big Air" },
   { src: kotaCrowd, alt: "Celebrating at Red Bull King of the Air" },
   { src: lorenzoYellow, alt: "Lorenzo Casati with the trophy" },

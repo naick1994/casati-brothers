@@ -43,6 +43,12 @@ const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math
 
 const data = JSON.parse(await readFile(FILE, "utf8").catch(() => '{"hidden":[],"films":[],"shorts":[]}'));
 const listed = (await readFile(CONTENT, "utf8")) + JSON.stringify(data);
+// Results and press have one home, lorenzocasati.com: copy them so the two sites always say the same.
+for (const [from, to] of [["results", "lorenzo-results"], ["press", "press"]]) {
+  const text = await get(`https://raw.githubusercontent.com/naick1994/lorenzo-casati/main/src/${from}.json`);
+  if (Object.keys(JSON.parse(text)).length) await writeFile(new URL(`../src/data/${to}.json`, import.meta.url), text);
+}
+
 const clips = {};
 for (const [rider, id] of Object.entries(channels)) {
   for (const v of await feed("UULF", id)) {
