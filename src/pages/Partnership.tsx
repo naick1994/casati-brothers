@@ -488,12 +488,13 @@ const Partnership = () => {
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-x-14 gap-y-10">
             {sponsors.map((s) => (
-              <img
-                key={s.name}
-                src={s.logo}
-                alt={s.name}
-                className={`max-h-10 md:max-h-12 w-auto max-w-[150px] object-contain opacity-70 ${s.invert ? "brightness-0 invert" : ""}`}
-              />
+              <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="group">
+                <img
+                  src={s.logo}
+                  alt={s.name}
+                  className={`h-8 md:h-10 w-auto max-w-[150px] object-contain opacity-70 transition-opacity group-hover:opacity-100 ${s.invert ? "brightness-0 invert" : ""}`}
+                />
+              </a>
             ))}
           </div>
         </div>

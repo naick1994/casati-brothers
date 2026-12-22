@@ -5,7 +5,7 @@ import sponsorMobiMatter from "@/assets/sponsor-harlem.png"; // file contains th
 import sponsorCapital from "@/assets/sponsor-capital-white.svg";
 import sponsorWoo from "@/assets/sponsor-woo.svg";
 import sponsorTribala from "@/assets/sponsor-tribala.svg";
-import sponsorMystic from "@/assets/sponsor-mystic-transparent.png";
+import sponsorMystic from "@/assets/sponsor-mystic.svg";
 
 export type Rider = "lorenzo" | "leonardo" | "brothers";
 
@@ -164,7 +164,7 @@ export const sponsors = [
   { name: "Capital.com", logo: sponsorCapital, url: "https://capital.com/", invert: false },
   { name: "WOO", logo: sponsorWoo, url: "https://woosports.com/", invert: false },
   { name: "Tribala", logo: sponsorTribala, url: "https://tribala.travel/", invert: false },
-  { name: "Mystic", logo: sponsorMystic, url: "https://www.mysticboarding.com/", invert: true },
+  { name: "Mystic", logo: sponsorMystic, url: "https://www.mysticboarding.com/", invert: false },
   {
     name: "MobiMatter",
     logo: sponsorMobiMatter,
