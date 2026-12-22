@@ -15,6 +15,7 @@ export const socials = {
     instagram: "https://www.instagram.com/lorenzo__casati",
     youtube: "https://www.youtube.com/@lorenzocasati1",
     tiktok: "https://www.tiktok.com/@lorenzo__casati",
+    website: "https://www.lorenzocasati.com/",
   },
   leonardo: {
     handle: "@casatileonardo",

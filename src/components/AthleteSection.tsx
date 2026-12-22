@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import { Trophy, Plus, Minus, Instagram, Youtube, ArrowUpRight, Quote } from "lucide-react";
+import { Trophy, Plus, Minus, Instagram, Youtube, ArrowUpRight, Quote, Globe } from "lucide-react";
 import TikTokIcon from "./TikTokIcon";
 
 interface Achievement {
@@ -19,7 +19,7 @@ interface AthleteSectionProps {
   strip: { src: string; alt: string }[];
   achievements: Achievement[];
   otherAchievements: string[];
-  socials: { handle: string; instagram: string; youtube: string; tiktok: string };
+  socials: { handle: string; instagram: string; youtube: string; tiktok: string; website?: string };
   facts: { label: string; value: string }[];
   quote: string;
 }
@@ -133,6 +133,18 @@ const AthleteSection = ({
               >
                 <TikTokIcon size={18} />
               </a>
+              {socials.website && (
+                <a
+                  href={socials.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold hover:border-brand hover:text-brand transition-colors"
+                >
+                  <Globe size={17} />
+                  {socials.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                  <ArrowUpRight size={15} className="opacity-60 group-hover:opacity-100" />
+                </a>
+              )}
             </div>
           </div>
 

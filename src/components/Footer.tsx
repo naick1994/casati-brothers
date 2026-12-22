@@ -1,4 +1,4 @@
-import { Instagram, Youtube } from "lucide-react";
+import { Instagram, Youtube, Globe } from "lucide-react";
 import TikTokIcon from "./TikTokIcon";
 import casatiLogo from "@/assets/casati-logo-brand.png";
 import { socials } from "@/data/content";
@@ -22,6 +22,7 @@ const Footer = () => (
                 { href: socials[k].instagram, icon: <Instagram size={17} />, label: "Instagram" },
                 { href: socials[k].youtube, icon: <Youtube size={17} />, label: "YouTube" },
                 { href: socials[k].tiktok, icon: <TikTokIcon size={16} />, label: "TikTok" },
+                ...("website" in socials[k] ? [{ href: (socials[k] as { website: string }).website, icon: <Globe size={17} />, label: "Website" }] : []),
               ].map((l) => (
                 <a
                   key={l.label}
