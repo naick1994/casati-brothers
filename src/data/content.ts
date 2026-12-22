@@ -7,6 +7,8 @@ import sponsorWoo from "@/assets/sponsor-woo.svg";
 import sponsorTribala from "@/assets/sponsor-tribala.svg";
 import sponsorMystic from "@/assets/sponsor-mystic.svg";
 
+import fromYouTube from "./films.json"; // kept up to date by scripts/update-films.mjs
+
 export type Rider = "lorenzo" | "leonardo" | "brothers";
 
 export const socials = {
@@ -69,6 +71,7 @@ export const featuredFilm: Film = {
 };
 
 export const films: Film[] = [
+  ...(fromYouTube.films as Film[]),
   { id: "gsJSkUdBRqg", title: "Who You Grow With Matters", tag: "Casati Brothers x Capital.com", rider: "brothers", duration: "4:04" },
   { id: "-6ZfhGhsEM0", title: "2 Brothers = 1 Dream", tag: "Leo V Log #17", rider: "brothers", duration: "19:31" },
   { id: "_n9i6fCCkAY", title: "Cold Hawaii 2026. The Casati Strike Again", tag: "Leo V Log #18", rider: "brothers", duration: "13:16" },
@@ -86,16 +89,7 @@ export const films: Film[] = [
   { id: "G0a2XdXaQn4", title: "The Other Side. Wave & Strapless", tag: "Leo V Log #07", rider: "leonardo", duration: "7:50" },
 ];
 
-export const shorts: { id: string; rider: Rider; views: string }[] = [
-  { id: "KMV1eaVDVms", rider: "leonardo", views: "550K" },
-  { id: "gA41Ec3AA6U", rider: "lorenzo", views: "81K" },
-  { id: "jmVki0pu4GI", rider: "leonardo", views: "236K" },
-  { id: "0OjSeIsxaS0", rider: "lorenzo", views: "42K" },
-  { id: "6SP0HnVnRjo", rider: "leonardo", views: "200K" },
-  { id: "8h7mu9EpAO0", rider: "lorenzo", views: "43K" },
-  { id: "raPiMEGmPFs", rider: "leonardo", views: "197K" },
-  { id: "3z483AulU5c", rider: "lorenzo", views: "33K" },
-];
+export const shorts = fromYouTube.shorts as { id: string; rider: Rider; views: string }[];
 
 // ---------- Results timeline ----------
 export interface Result {

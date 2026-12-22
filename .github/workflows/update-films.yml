@@ -1,0 +1,32 @@
+name: Update films
+
+# 1st and 16th of every month: new YouTube films and the most watched recent clips.
+on:
+  schedule:
+    - cron: "30 6 1,16 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  films:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update-films.mjs
+      - name: Publish if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet src/data/films.json && echo "No changes" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "New films from YouTube"
+          git pull --rebase origin main
+          git push
+          gh workflow run deploy.yml --ref main

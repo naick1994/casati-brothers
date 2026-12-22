@@ -151,9 +151,11 @@ const WatchSection = () => {
               <div className="relative aspect-video overflow-hidden rounded-sm bg-muted">
                 <Thumb id={f.id} alt={f.title} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
-                <span className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 text-[11px] font-semibold text-white">
-                  {f.duration}
-                </span>
+                {f.duration && (
+                  <span className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 text-[11px] font-semibold text-white">
+                    {f.duration}
+                  </span>
+                )}
                 <span className="absolute inset-0 grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <span className="grid h-14 w-14 place-items-center rounded-full bg-brand text-white">
                     <Play size={20} fill="currentColor" className="ml-0.5" />
