@@ -25,8 +25,12 @@
     }
   },
   "instagram": {
-    "lorenzo": null,
-    "leonardo": null
+    "lorenzo": {
+      "followers": 137000
+    },
+    "leonardo": {
+      "followers": 144000
+    }
   },
   "totals": {
     "youtubeViews": 302069446,
@@ -34,7 +38,9 @@
     "videos": 2120,
     "tiktokFollowers": 259300,
     "tiktokLikes": 28200000,
-    "instagramFollowers": 0,
-    "followers": 415800
+    "tiktokRecentViews": 0,
+    "instagramFollowers": 281000,
+    "instagramReelViews": 0,
+    "followers": 696800
   }
 }
